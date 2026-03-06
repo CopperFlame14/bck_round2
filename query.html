@@ -1,0 +1,100 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Health Query â€¢ NovaHealth</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="relative">
+    <nav id="navbar" class="fixed w-full z-50 top-0 transition-all duration-300 bg-white/80 backdrop-blur-md border-b border-slate-300/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <svg class="h-7 w-7 text-hc-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                    </svg>
+                    <span class="font-bold text-lg text-slate-900 tracking-tight">NovaHealth</span>
+                </div>
+                <div class="hidden md:flex md:space-x-6 text-xs">
+                    <a href="index.html" class="text-slate-700 hover:text-hc-blue">Home</a>
+                    <a href="appointments.html" class="text-slate-700 hover:text-hc-blue">Appointments</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-6 pt-32 pb-16">
+        <div class="mb-6 rounded-2xl bg-red-900/70 border border-red-500/60 px-4 py-3 text-xs text-red-50">
+            <strong>Not for emergencies.</strong> If you are experiencing chest pain, difficulty breathing, or any lifeâ€‘threatening condition, call your local emergency number immediately.
+        </div>
+        <header class="mb-10">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-hc-blue/80 mb-3">Patient Queries</p>
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-3">Submit a Health Query</h1>
+            <p class="text-sm text-slate-800 max-w-2xl">Provide clear details about your concern and attach any relevant reports. A clinician will review and respond through your preferred channel.</p>
+        </header>
+
+        <section id="queries" class="relative">
+            <div class="glass-card rounded-3xl p-8 shadow-xl relative overflow-hidden border border-slate-300/50 bg-white/80">
+                <form id="query-form" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-900 uppercase tracking-wide mb-2">Full Name</label>
+                            <input name="fullName" type="text" class="glass-input w-full px-4 py-3 rounded-xl text-sm text-slate-900 bg-white/60" placeholder="John Doe" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-900 uppercase tracking-wide mb-2">Email Address</label>
+                            <input name="email" type="email" class="glass-input w-full px-4 py-3 rounded-xl text-sm text-slate-900 bg-white/60" placeholder="john@example.com" required>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-900 uppercase tracking-wide mb-2">Phone Number</label>
+                            <input name="phone" type="tel" class="glass-input w-full px-4 py-3 rounded-xl text-sm text-slate-900 bg-white/60" placeholder="+1 (555) 000-0000" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-900 uppercase tracking-wide mb-2">Query Category</label>
+                            <select name="category" class="glass-input w-full px-4 py-3 rounded-xl text-sm appearance-none cursor-pointer text-slate-900 bg-white/60" required>
+                                <option value="">Select...</option>
+                                <option value="general-health">General Health</option>
+                                <option value="medication">Medication Question</option>
+                                <option value="lab-results">Lab Results</option>
+                                <option value="post-surgery">Post-Surgery Care</option>
+                                <option value="chronic-care">Chronic Care</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-900 uppercase tracking-wide mb-2">Detailed Query Message</label>
+                        <textarea name="message" rows="5" class="glass-input w-full px-4 py-3 rounded-xl text-sm resize-none text-slate-900 bg-white/60" placeholder="Please describe your symptoms, duration, and any current medication..." required></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-900 uppercase tracking-wide mb-2">Medical Report Upload</label>
+                        <div class="relative">
+                            <input type="file" id="file-upload" name="report" class="sr-only" accept=".pdf,.png,.jpg,.jpeg">
+                            <label for="file-upload" class="glass-input w-full px-4 py-3 rounded-xl text-sm flex items-center justify-center cursor-pointer border-dashed border border-slate-700 bg-white/60 hover:bg-white transition-colors">
+                                <svg class="w-5 h-5 mr-2 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"></path></svg>
+                                <span class="text-slate-800 font-medium">Attach Files...</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" class="w-full py-4 rounded-xl text-sm font-bold text-slate-900 bg-hc-blue hover:bg-cyan-300 shadow-md hover:shadow-lg transition-all duration-300">
+                            Submit Secure Query
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast-host" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] space-y-3 pointer-events-none w-[min(92vw,520px)]"></div>
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
+
+
